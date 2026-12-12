@@ -36,7 +36,7 @@ if 'name="viewport"' not in html:
 output.write_text(html.rsplit('</body>', 1)[0] + bar.read_text() + '</body></html>')
 PY
 if (( ! $# )); then set -- bash; fi
-ttyd -O -W -i 127.0.0.1 -p "${PORT:-7681}" -I "$tmp/index.html" "$@" &
+ttyd -O -W -i 127.0.0.1 -p "${PORT:-8080}" -I "$tmp/index.html" "$@" &
 pid=$!
 wait "$pid"
 unset pid
