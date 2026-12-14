@@ -1,6 +1,12 @@
 #!/bin/bash
 set -euo pipefail
 root=$(cd "$(dirname "$0")" && pwd)
+toolbar="$root/toolbar.html"
+if [[ ! -f "$toolbar" ]]; then toolbar="$root/dist/toolbar.html"; fi
+if [[ ! -f "$toolbar" ]]; then
+  echo "toolbar.html がありません。pnpm install と pnpm build を実行してください。" >&2
+  exit 1
+fi
 tmp=$(mktemp -d)
 cleanup() {
   if [[ -n ${pid:-} ]]; then
@@ -24,7 +30,7 @@ curl --noproxy '*' --unix-socket "$tmp/ttyd.sock" --compressed -fsS http://local
 kill "$pid"
 wait "$pid" || true
 unset pid
-python3 - "$tmp/base" "$root/toolbar.html" "$tmp/index.html" <<'PY'
+python3 - "$tmp/base" "$toolbar" "$tmp/index.html" <<'PY'
 from pathlib import Path
 import sys
 base, bar, output = map(Path, sys.argv[1:])

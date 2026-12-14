@@ -1,7 +1,7 @@
 #!/bin/bash
 set -eu
 export PORT=17683
-./start.sh python3 -c 'import tty,os
+"${1:-./start.sh}" python3 -c 'import tty,os
 tty.setraw(0)
 print("READY",end="\r\n",flush=True)
 while True: print(os.read(0,1024).hex(),end="\r\n",flush=True)' &

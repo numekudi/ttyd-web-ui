@@ -1,0 +1,46 @@
+name: Release
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --global pnpm@11.5.1
+      - run: pnpm install --frozen-lockfile
+      - name: Install ttyd 1.7.7
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSL https://github.com/tsl0922/ttyd/releases/download/1.7.7/ttyd.x86_64 -o ttyd
+          echo '8a217c968aba172e0dbf3f34447218dc015bc4d5e59bf51db2f2cd12b7be4f55  ttyd' | sha256sum -c -
+          chmod +x ttyd
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - run: pnpm run release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: package
+          path: dist/ttyd-web-ui.tar.gz
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: package
+      - run: gh release create "$GITHUB_REF_NAME" ttyd-web-ui.tar.gz --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

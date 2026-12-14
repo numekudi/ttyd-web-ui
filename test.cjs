@@ -23,7 +23,7 @@ const assert = require('node:assert/strict');
     const tap = name => page.getByRole('button', { name, exact: true }).tap();
     for (const [name, hex] of [
       ['^C','03'], ['Esc','1b'], ['Tab','09'], ['↑','1b5b41'],
-      ['Ctrl+d','04'], ['Alt+b','1b62'], ['Ctrl+z','1a'],
+      ['Ctrl+↑','1b5b313b3541'], ['Alt+Home','1b5b313b3348'], ['Ctrl+d','04'], ['Alt+b','1b62'], ['Ctrl+z','1a'],
       ['Ctrl+Space','00'],
       ['q','71'], ['Shift+A','41'], ['1','31'], ['Space','20'],
       ['⌫','7f'], ['Enter','0d'], ['#+=+{','7b'],
